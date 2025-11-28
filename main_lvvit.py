@@ -805,11 +805,11 @@ def validate_throughput(model, loader, loss_fn, args, amp_autocast=suppress, log
     losses_m = AverageMeter()
     top1_m = AverageMeter()
     top5_m = AverageMeter()
+
     starter, ender = torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True) 
     timings = []
 
     model.eval()
-
     end = time.time()
     last_idx = len(loader) - 1
     with torch.no_grad():
